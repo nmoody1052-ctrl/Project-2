@@ -3,7 +3,7 @@
 #include "Menu.h"
 #include "CampusGraph.h"
 #include "DepartmentTree.h"
-#include "Facilities.h"
+#include "facility.h"
 #include "utility.h"
 
 #include <istream>
