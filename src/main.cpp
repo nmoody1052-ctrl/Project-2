@@ -19,7 +19,7 @@ void header(){
         "|        Computer Science and Engieering        |\n"<<
         "|          CSCE 2110 - Data Structures          |\n"<<
         "|                                               |\n"<<
-        "|                    Mahamat                    |\n"<<
+        "|                    Mahamat Moussa mmm0766                    |\n"<<
         "|              Nathan Moody NJM0184             |\n"<<
         "+-----------------------------------------------+\n\n";
 }
