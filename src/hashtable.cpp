@@ -1,4 +1,4 @@
-//Hashtable.cpp: implementation of custom facilty hash table - Nathan Moody
+//Hashtable.cpp: implementation of custom facilty hash table -
 #include <iostream>
 #include <vector>
 #include <string>
