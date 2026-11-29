@@ -1,6 +1,6 @@
 // departmentTree.cpp Department general tree implementation //
 #include "DepartmentTree.h"
-#include "FileUtil.h"
+#include "utility.h"
 #include <fstream>
 #include <iostream>
 #include <queue>

@@ -25,6 +25,15 @@ bool checkEqual(const std::string& a, const std::string& b);
 std::vector<std::string> splitFields(const std::string& line, char delim);
 //End
 
+// Removes a UTF-8 BOM from the first line of a text file.
+std::string stripBom(const std::string& line);
+
+// Returns true for blank lines and comments beginning with '#'.
+bool isSkippable(const std::string& line);
+
+// Splits a pipe-delimited line and trims each field.
+std::vector<std::string> splitPipe(const std::string& line);
+
 //checks if facility ID is valid
 bool isValidFacilityId(const std::string& id);
 //End

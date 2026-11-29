@@ -13,4 +13,11 @@ void displayFacilities(const std::vector<Facility>& facilities);
 void searchFacilityById(const HashTable& table);
 //End
 
+// Searches accepted facilities by exact name or category (case-insensitive).
+void searchFacilitiesByName(const std::vector<Facility>& facilities);
+void searchFacilitiesByCategory(const std::vector<Facility>& facilities);
+
+// Displays counts of accepted facilities by category.
+void displayFacilityCategoryReport(const std::vector<Facility>& facilities);
+
 #endif

@@ -63,6 +63,23 @@ using namespace std;
     }
     //End
 
+    std::string stripBom(const std::string& line) {
+        const std::string bom = "\xEF\xBB\xBF";
+        if (line.size() >= bom.size() && line.compare(0, bom.size(), bom) == 0) {
+            return line.substr(bom.size());
+        }
+        return line;
+    }
+
+    bool isSkippable(const std::string& line) {
+        const std::string trimmed = trim(line);
+        return trimmed.empty() || trimmed[0] == '#';
+    }
+
+    std::vector<std::string> splitPipe(const std::string& line) {
+        return splitFields(line, '|');
+    }
+
     //isValidFacilityId: true if id is 'F' followed by exactly 3 digits
     bool isValidFacilityId(const string& id) {
         if (id.length() != 4 || id[0] != 'F'){

@@ -70,10 +70,84 @@ Duplicate key attempt
 Invalid menu input
     ./campus, then abc, blank line, 42, -1
     Error each time, menu returns
-    Space or blank input functions as 1
-    FAIL (NOW FIXED!)
+    Each input is rejected; menu returns after each error
+    Pass
 Repeat operations after errors
     ./campus, enter bad input, then menu 1
     Facilities list displays normally
     Facilities list displays normally
+    Pass
+
+Final facility search by duplicate name
+    ./campus, menu 3, Room 101
+    Expected: F005 and F007; Matches: 2
+    Actual: F005 and F007; Matches: 2
+    Pass
+
+Final facility search by category
+    ./campus, menu 4, Classroom
+    Expected: F005, F007, and F009; Matches: 3
+    Actual: F005, F007, and F009; Matches: 3
+    Pass
+
+Final facility category report
+    ./campus, menu 16
+    Expected: Classroom 3 (30.0%), Computer Lab 2 (20.0%), Library 2
+    (20.0%), Recreation 1 (10.0%), Student Services Office 1 (10.0%),
+    Tutoring Center 1 (10.0%); total 10
+    Actual: Values and total match expected
+    Pass
+
+Case-insensitive facility searches
+    ./campus, menu 3, room 101; menu 4, classroom
+    Same matches as the canonical capitalization
+    Pass
+
+Facility search with no match or blank query
+    ./campus, menu 3, Unknown Facility; menu 4, blank line
+    Expected: not-found includes Matches: 0; blank input is rejected
+    Actual: both errors displayed; menu remains usable
+    Pass
+
+Category report with no facilities
+    ./campus <empty-facilities-data-directory>, menu 16
+    Expected: Categories: None; Total facilities: 0
+    Actual: Categories: None; Total facilities: 0
+    Pass
+
+Missing connections file
+    Copy data to a temporary directory, remove connections.txt, run ./campus <directory>
+    Expected: clear error naming connections.txt, then menu
+    Actual: error printed to stderr; program exits cleanly on choice 0
+    Pass
+
+Missing departments file
+    Copy data to a temporary directory, remove departments.txt, run ./campus <directory>
+    Expected: clear error naming departments.txt, then menu
+    Actual: error printed to stderr; program exits cleanly on choice 0
+    Pass
+
+Reversed duplicate connection
+    Temporary connections.txt contains Library|Student Union and
+    Student Union|Library; run ./campus <directory>, menu 6
+    Expected: one accepted connection, duplicate warning, total connections 1
+    Actual: one accepted connection, duplicate warning, total connections 1
+    Pass
+
+Windows line endings
+    Convert all four data files to CRLF and run searches and reports
+    Expected: 7 buildings, 6 connections, 10 facilities, and 7 departments load
+    Actual: all counts and searches match the LF data
+    Pass
+
+Empty input files
+    Use empty buildings.txt, connections.txt, facilities.txt, and departments.txt
+    Expected: zero accepted records; menu and empty-data reports do not crash
+    Actual: zero accepted records; operations return safely
+    Pass
+
+Memory check
+    printf '0\n' | valgrind --leak-check=full --show-leak-kinds=all ./campus
+    Expected: no leaked heap blocks or Valgrind errors
+    Actual: 418 allocs, 418 frees; 0 bytes in use; 0 errors
     Pass
