@@ -1,4 +1,4 @@
-// facilityops.cpp: implementations of menu operations for facilities, the search uses the custom hash table - Nathan Moody
+// facilityops.cpp: implementation for facilities, the search uses the custom hash table - Nathan Moody
 #include <iostream>
 #include <vector>
 #include <iomanip>
@@ -42,8 +42,7 @@ void searchFacilityById(const HashTable& table) {
 }
 //End
 
-/*Searches for facility via name, uses vector due to potential facilities with matching names,
-vector will print all of them rather than just one.*/
+
 void searchFacilityByName(const std::vector<Facility>& facilities){
     	//Error Messages
 	if(facilities.empty()){
@@ -81,8 +80,6 @@ void searchFacilityByName(const std::vector<Facility>& facilities){
 }
 //End
 
-/*Searchs for facility via categoryuses vector due to potential facilities with
-matching categories, vector will print all of them rather than just one*/
 void searchFacilityByCategory(const std::vector<Facility>& facilities){
         //Error Messages
         if(facilities.empty()){
@@ -154,9 +151,6 @@ void facilityCategoryReport(const std::vector<Facility>& facilities){
 		}
 		//End
 
-		/*If it is not found this means a new category, add the category of the facility
-		into the categories vector and increment the matching count by one as we found a
-		facility of that category*/
 		if (!found){
 			categories.push_back(facilities[i].category);
 			counts.push_back(1);
