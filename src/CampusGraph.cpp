@@ -44,16 +44,28 @@ bool CampusGraph::addConnection(const string& a, const string& b) {
 
 int CampusGraph::loadConnections(const string& filename) {
     ifstream in(filename.c_str());
-    if (!in) return -1;
+	//Added Error Message if doesn't load - Nat M
+    	if(!in){
+		cerr<<"Cannot open "<<filename<<", treating as empty.\n\n";
+		cout<<filename<<": 0 accepted, 0 rejected\n\n";
+		return 0;
+	}
+	//End
     string line;
-    int lineNo = 0, added = 0;
+	//Added records - Nat M
+    int lineNo = 0, added = 0, records = 0;
+	//End
     while (getline(in, line)) {
         lineNo++;
-        if (lineNo == 1) line = stripBom(line);
+	//Deleted strip bom cause thats not a function that exists
         line = trim(line);
-        if (isSkippable(line)) continue;
+        if (line.empty() || line[0]=='#' ) continue;
+	/*Added records increment so that we can determine the total number of records and calculate
+	how many were rejected for the summary*/
+	records++;
+	//End
         string where = "Warning (" + filename + " line " + to_string(lineNo) + "): ";
-        vector<string> f = splitPipe(line);
+        vector<string> f = splitFields(line, '|');
         if (f.size() != 2 || f[0].empty() || f[1].empty()) { cout << where << "malformed line skipped.\n"; continue; }
         int ia = findIndex(f[0]), ib = findIndex(f[1]);
         if (ia == -1) { cout << where << "unknown building '" << f[0] << "', skipped.\n"; continue; }
@@ -62,6 +74,9 @@ int CampusGraph::loadConnections(const string& filename) {
         if (!addConnection(f[0], f[1])) { cout << where << "duplicate connection, skipped.\n"; continue; }
         added++;
     }
+	//Added summary print.
+	cout<<filename<<": "<<added<<" accepted, "<<records-added<<" rejected.\n\n";
+	//End
     return added;
 }
 

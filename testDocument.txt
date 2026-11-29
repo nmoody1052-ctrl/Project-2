@@ -70,84 +70,236 @@ Duplicate key attempt
 Invalid menu input
     ./campus, then abc, blank line, 42, -1
     Error each time, menu returns
-    Each input is rejected; menu returns after each error
+    All four inputs are rejected; the menu is displayed again
     Pass
 Repeat operations after errors
     ./campus, enter bad input, then menu 1
     Facilities list displays normally
     Facilities list displays normally
     Pass
-
-Final facility search by duplicate name
+---------------------FINAL-SUBMISSION-TESTS-------------------------
+Name search (Room 101)
     ./campus, menu 3, Room 101
-    Expected: F005 and F007; Matches: 2
-    Actual: F005 and F007; Matches: 2
+    F005 and F007 shown, total count 2
+    F005 and F007 shown, Total Facilities with this Name: 2
     Pass
-
-Final facility search by category
-    ./campus, menu 4, Classroom
-    Expected: F005, F007, and F009; Matches: 3
-    Actual: F005, F007, and F009; Matches: 3
+Name search ignoring case
+    ./campus, menu 3, room 101
+    Same two results as Room 101
+    F005 and F007 shown, Total Facilities with this Name: 2
+    pass
+Name search no match
+    ./campus, menu 3, Room
+    No matches, count 0
+    No facilities with that Name, Total Facilities with this Name: 0
     Pass
-
-Final facility category report
+Category search
+    ./campus, menu 4, classroom
+    F005, F007, F009 shown, count 3
+    F005, F007, F009 shown, count 3
+    Pass
+Category search no match
+    ./campus, menu 4, Zoo
+    No matches, count 0
+    No facilities with that Category, Total Facilities with this Category: 0
+    Pass
+Blank name
+    ./campus, menu 3, press Enter
+    Error, returns to menu
+    Error: Name cannot be blank.
+    pass
+Category report
     ./campus, menu 16
-    Expected: Classroom 3 (30.0%), Computer Lab 2 (20.0%), Library 2
-    (20.0%), Recreation 1 (10.0%), Student Services Office 1 (10.0%),
-    Tutoring Center 1 (10.0%); total 10
-    Actual: Values and total match expected
+    Six categories, Classroom 3 (30.0%), Total 10 (100.0%)
+    Library 2 (20.0%), Tutoring Center 1 (10.0%), Student Services Office 1 (10.0%), Computer Lab 2 (20.0%), Classroom 3 (30.0%), Recreation 1 (10.0%), Total 10 (100.0%)
     Pass
-
-Case-insensitive facility searches
-    ./campus, menu 3, room 101; menu 4, classroom
-    Same matches as the canonical capitalization
+Category report capitalization
+    ./campus testdata/tie, menu 16
+    Lab 3 (75.0%), Library 1 (25.0%), Total 4
+    Lab 3 (75.0%), Library 1 (25.0%), Total 4
     Pass
-
-Facility search with no match or blank query
-    ./campus, menu 3, Unknown Facility; menu 4, blank line
-    Expected: not-found includes Matches: 0; blank input is rejected
-    Actual: both errors displayed; menu remains usable
+Category report no facilities
+    ./campus testdata/empty, menu 16
+    None available, Total 0, no crash
+    No facilities available. Total: 0
     Pass
-
-Category report with no facilities
-    ./campus <empty-facilities-data-directory>, menu 16
-    Expected: Categories: None; Total facilities: 0
-    Actual: Categories: None; Total facilities: 0
+View graph
+    ./campus, menu 5
+    Buildings in file order, Observatory shows (no connections)
+    Buildings in file order, Observatory shows (no connections)
     Pass
-
+Graph counts and degrees
+    ./campus, menu 6
+    7 buildings, 6 connections, degrees 2 3 2 1 2 2 0
+    7 buildings, 6 connections, degrees 2 3 2 1 2 2 0
+    Pass
+BFS from connected building
+    ./campus, menu 7, Library
+    Library 0, Student Union 1, Business Building 1, Science Building 2, Gym 2, Engineering Building 3, Reachable 6 of 7
+    Library 0, Student Union 1, Business Building 1, Science Building 2, Gym 2, Engineering Building 3, Reachable 6 of 7
+    Pass
+BFS from isolated building
+    ./campus, menu 7, Observatory
+    Only Observatory, Reachable 1 of 7
+    Only Observatory, Reachable 1 of 7
+    Pass
+BFS unknown start
+    ./campus, menu 7, Nowhere
+    Error, returns to menu
+    Error, building 'Nowhere' was not found.
+    Pass
+Shortest path
+    ./campus, menu 8, Library, Engineering Building
+    Library, Student Union, Science Building, Engineering Building, 3 connections
+    Library, Student Union, Science Building, Engineering Building, 3 connections
+    Pass
+Shortest path tie
+    ./campus, menu 8, Library, Gym
+    Library, Student Union, Gym, 2 connections
+    Library, Student Union, Gym, 2 connections
+    Pass
+Shortest path same building
+    ./campus, menu 8, Library, Library
+    Library, 0 connections
+    Library, 0 connections
+    Pass
+Shortest path no route
+    ./campus, menu 8, Library, Observatory
+    No path message
+    No path exists between Library and Observatory
+    Pass
+Shortest path unknown building
+    ./campus, menu 8, Nowhere, Library (then Library, Nowhere)
+    Unknown building identified each time
+    Destination 'Nowhere' was not found.
+    Pass
+Shortest path tie, own data
+    ./campus testdata/tie, menu 8, Alpha, Gamma
+    Alpha, Beta, Gamma
+    Alpha, Beta, Gamma, connections: 2
+    Pass
+Bad connections
+    ./campus testdata/badconnections
+    2 accepted, 5 rejected (reversed duplicate, duplicate, self, unknown building, too few fields)
+    2 accepted, 5 rejected (reversed duplicate, duplicate, self, unknown building, too few fields)
+    Pass
+Bad departments
+    ./campus testdata/baddepartments
+    4 accepted, 2 rejected (unknown parent, case-only duplicate)
+    4 accepted, 2 rejected (unknown parent, case-only duplicate)
+    Pass
+Windows line endings, whitespace, lowercase ID, # in name
+    ./campus testdata/windows
+    All accepted, 0 rejected, F001 stored uppercase, name Room #5, F002 building shows Gym
+    All accepted, 0 rejected, F001 stored uppercase, name Room #5, F002 building shows Gym
+    Pass
+Empty files
+    ./campus testdata/empty
+    0 accepted, 0 rejected for every file, no crash
+    0 accepted, 0 rejected for every file, no crash
+    Pass
+Empty tree, add root
+    ./campus testdata/empty, menu 9, Science
+    Added as root, no parent prompt
+    Department 'Science' added as root.
+    Pass
+Root-only tree statistics
+    after adding root above, menu 15
+    1 department, 1 leaf, height 0
+    1 department, 1 leaf, height 0
+    Pass
+Empty tree statistics
+    ./campus testdata/empty, menu 15
+    Total 0, leaves 0, height N/A
+    Total 0, leaves 0, height N/A
+    Pass
+Search department root
+    ./campus, menu 10, University
+    Parent None, 2 children, depth 0
+    Parent None, 2 children, depth 0
+    Pass
+Search department non-root
+    ./campus, menu 10, Computer Science
+    Parent College of Engineering, 0 children, depth 2
+    Parent College of Engineering, 0 children, depth 2
+    Pass
+Search department missing
+    ./campus, menu 10, Biology
+    Not found message
+    Department 'Biology' was not found.
+    Pas
+Add department unknown parent
+    ./campus, menu 9, Biology, parent Nowhere
+    Error, tree unchanged
+    Error: Parent department 'Nowhere' does not exist.
+    Pass
+Add duplicate department
+    ./campus, menu 9, physics
+    Error, tree unchanged
+    Error: Department 'Physics' already exists
+    Pass
+Hierarchy
+    ./campus, menu 11
+    7 departments, 4 spaces indent per depth
+    7 departments, 4 spaces indent per depth
+    Pass
+Preorder
+    ./campus, menu 12
+    University, College of Engineering, Computer Science, Electrical Engineering, College of Science, Mathematics, Physics
+    University, College of Engineering, Computer Science, Electrical Engineering, College of Science, Mathematics, Physics
+    Pass
+Postorder
+    ./campus, menu 13
+    Computer Science, Electrical Engineering, College of Engineering, Mathematics, Physics, College of Science, University
+    Computer Science, Electrical Engineering, College of Engineering, Mathematics, Physics, College of Science, University
+    Pass
+Level-order
+    ./campus, menu 14
+    University, College of Engineering, College of Science, Computer Science, Electrical Engineering, Mathematics, Physics
+    University, College of Engineering, College of Science, Computer Science, Electrical Engineering, Mathematics, Physics
+    Pass
+Department statistics sample tree
+    ./campus, menu 15
+    7 departments, 4 leaves, height 2
+    7 departments, 4 leaves, height 2
+    Pass
+Connectivity report
+    ./campus, menu 17
+    7 buildings, 6 connections, highest degree 3 Student Union, isolated Observatory, 2 components
+    7 buildings, 6 connections, highest degree 3 Student Union, isolated Observatory, 2 components
+    Pass
+Connectivity tie
+    ./campus testdata/tie, menu 17
+    All four buildings tied at degree 2, isolated None, 1 component
+    4 buildings, 4 connections, hightest degree 2 from all 4, no isolated, 1 component
+    Pass
+Exit options
+    ./campus, menu 0
+    Exits cleanly
+    Goodbye.
+    Pass
+Menu option above valid range
+    ./campus, menu 18
+    Error for range 0 to 17; menu returns
+    Invalid choice. Enter a number from 0 to 17.
+    Pass
+Ctrl+D at menu
+    ./campus, press Ctrl+D
+    Exits cleanly, no infinite loop
+    Exits
+    Pass
+Memory check (Valgrind)
+    valgrind --leak-check=full ./campus, menu 1, menu 9, Biology, University, menu 11, menu 0
+    No leaks, 0 errors
+    405 allocs, 405 frees, 0 bytes in use at exit, 0 errors
+    Pass
 Missing connections file
     Copy data to a temporary directory, remove connections.txt, run ./campus <directory>
-    Expected: clear error naming connections.txt, then menu
-    Actual: error printed to stderr; program exits cleanly on choice 0
+    Clear error naming connections.txt, zero accepted/rejected summary, no crash
+    Cannot open connections.txt, treating as empty; 0 accepted, 0 rejected
     Pass
-
 Missing departments file
     Copy data to a temporary directory, remove departments.txt, run ./campus <directory>
-    Expected: clear error naming departments.txt, then menu
-    Actual: error printed to stderr; program exits cleanly on choice 0
-    Pass
-
-Reversed duplicate connection
-    Temporary connections.txt contains Library|Student Union and
-    Student Union|Library; run ./campus <directory>, menu 6
-    Expected: one accepted connection, duplicate warning, total connections 1
-    Actual: one accepted connection, duplicate warning, total connections 1
-    Pass
-
-Windows line endings
-    Convert all four data files to CRLF and run searches and reports
-    Expected: 7 buildings, 6 connections, 10 facilities, and 7 departments load
-    Actual: all counts and searches match the LF data
-    Pass
-
-Empty input files
-    Use empty buildings.txt, connections.txt, facilities.txt, and departments.txt
-    Expected: zero accepted records; menu and empty-data reports do not crash
-    Actual: zero accepted records; operations return safely
-    Pass
-
-Memory check
-    printf '0\n' | valgrind --leak-check=full --show-leak-kinds=all ./campus
-    Expected: no leaked heap blocks or Valgrind errors
-    Actual: 418 allocs, 418 frees; 0 bytes in use; 0 errors
+    Clear error naming departments.txt, zero accepted/rejected summary, no crash
+    Cannot open departments.txt, treating as empty; 0 accepted, 0 rejected
     Pass
