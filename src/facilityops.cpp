@@ -171,16 +171,9 @@ void facilityCategoryReport(const std::vector<Facility>& facilities){
 	for(size_t i=0; i<categories.size(); i++){
 	cout<<categories[i]<<" | "<<counts[i]<<" | "<<(counts[i]*100.0 / facilities.size())<<"%\n";
 	}
-	//End
-
-        cout<<fixed<<setprecision(1);
-
-        //Loops through categories and prints all with total and percentage
-        for(size_t i=0; i<categories.size(); i++){
-        cout<<categories[i]<<" | "<<counts[i]<<" | "<<(counts[i]*100.0 / facilities.size())<<"%\n";
-        }
 	cout<<"Total | "<<facilities.size()<<" | 100.0%\n";
-        //End
+    //End
+	
 	cout<<endl;
 }
 //End
