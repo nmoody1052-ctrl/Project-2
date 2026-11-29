@@ -22,7 +22,6 @@ tables. The category report groups case-insensitively, preserves the first
 accepted spelling for display, and computes counts and percentages from the
 accepted records.
 
-CAMPUS GRAPH
 The graph stores building names in insertion order and uses a dynamically
 sized adjacency list (a vector of neighbor-index vectors). Each undirected
 edge is added to both endpoint lists, while the connection count is increased
@@ -30,14 +29,14 @@ once. A name-to-index lookup supports case-insensitive building searches.
 This representation uses O(V + E) storage and makes neighbor iteration
 preserve connection-file order.
 
-BFS AND SHORTEST PATH
+
 Breadth-first search uses a queue. Distance is initialized to -1 and set when
 a building is enqueued, which also serves as the visited state. Distances
 give the number of connections; a predecessor vector reconstructs a shortest
 path. Reachability, shortest-path queries, and connected-component counting
 reuse this graph and BFS implementation. Traversal is O(V + E).
 
-DEPARTMENT TREE
+
 Each department node stores its name, parent, depth, and a vector of child
 pointers, allowing any number of children. The tree owns its nodes and
 recursively deletes them in its destructor. Preorder and postorder use
@@ -45,7 +44,7 @@ recursive depth-first traversal; level-order uses a queue. Tree operations
 and statistics use the loaded or user-added nodes rather than fixed sample
 results.
 
-MAIN CLASSES AND MODULES
+MAIN  AND MODULes
 Facility - one facility record (id, name, building, category).
 HashTable - custom hash table for ID lookup.
 utility - string helpers (trim, case, split, ID check) and console input.
