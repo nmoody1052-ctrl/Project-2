@@ -28,7 +28,7 @@ void searchFacilityById(const HashTable& table) {
     	}
     	string id = toUpper(input);
     	if (!isValidFacilityId(id)) {
-        	cout<<"Invalid format: an ID is F followed by exactly three digits.\n";
+        	cout<<"Invalid format: an ID is F followed by exactly three digits.\n\n";
         	return;
     	}
     	const Facility* f = table.find(id);
