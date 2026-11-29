@@ -1,4 +1,4 @@
-//Facility.h: holds a faculty record - Nathan Moody
+//Facility.h: holds a faculty record -
 #ifndef FACILITY_H
 #define FACILITY_H
 #include <string>
