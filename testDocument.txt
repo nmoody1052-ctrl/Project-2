@@ -283,3 +283,15 @@ Ctrl+D at menu
     Exits cleanly, no infinite loop
     Exits
     Pass
+Memory check (Valgrind)
+    valgrind --leak-check=full ./campus, menu 1, menu 9, Biology, University, menu 11, menu 18
+    No leaks, 0 errors
+    " HEAP SUMMARY:
+==599084==     in use at exit: 0 bytes in 0 blocks
+==599084==   total heap usage: 405 allocs, 405 frees, 129,528 bytes allocated
+==599084==
+==599084== All heap blocks were freed -- no leaks are possible
+==599084==
+==599084== For lists of detected and suppressed errors, rerun with: -s
+==599084== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)"
+Pass
