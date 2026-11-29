@@ -75,7 +75,7 @@ int CampusGraph::loadConnections(const string& filename) {
         added++;
     }
 	//Added summary print.
-	cout<<filename<<": "<<added<<"accepted, "<<records-added<<" rejected.\n\n";
+	cout<<filename<<": "<<added<<" accepted, "<<records-added<<" rejected.\n\n";
 	//End
     return added;
 }
