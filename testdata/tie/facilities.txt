@@ -1,0 +1,4 @@
+F001|A|Alpha|Lab
+F002|B|Alpha|lab
+F003|C|Beta|LAB
+F004|D|Beta|Library

@@ -1,0 +1,4 @@
+Alpha|Beta
+Beta|Gamma
+Gamma|Delta
+Delta|Alpha

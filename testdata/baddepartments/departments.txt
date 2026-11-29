@@ -1,0 +1,6 @@
+University|NONE
+College of Science|University
+computer science|Nowhere
+Mathematics|College of Science
+mathematics|University
+Physics|college of science

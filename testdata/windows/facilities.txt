@@ -1,0 +1,2 @@
+f001|Room #5|Library|Classroom
+ F002 | Fitness Center | gym | Recreation 
