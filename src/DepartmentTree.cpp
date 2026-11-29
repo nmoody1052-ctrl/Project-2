@@ -1,4 +1,4 @@
-// departmentTree.cpp Department general tree implementation //
+// departmentTree.cpp Department tree implementation //
 #include "DepartmentTree.h"
 #include "utility.h"
 #include <fstream>
@@ -72,7 +72,7 @@ int DepartmentTree::loadFromFile(const string& filename) {
         
         line = trim(line);
         if (line.empty()||line[0]=='#') continue;
-	/*Added records increment so that we can determine the total number of records and calculate*/
+	/*Added records increment so records and calculate*/
         records++;
         //End
         vector<string> f = splitFields(line,'|');
