@@ -69,11 +69,10 @@ int DepartmentTree::loadFromFile(const string& filename) {
 	//End
     while (getline(in, line)) {
         lineNo++;
-        //Deleted strip bom cause thats not a function that exists
+        
         line = trim(line);
         if (line.empty()||line[0]=='#') continue;
-	/*Added records increment so that we can determine the total number of records and calculate
-        how many were rejected for the summary*/
+	/*Added records increment so that we can determine the total number of records and calculate*/
         records++;
         //End
         vector<string> f = splitFields(line,'|');
