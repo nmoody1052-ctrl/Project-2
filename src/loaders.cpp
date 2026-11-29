@@ -1,4 +1,4 @@
-//Loaders.cpp: Functions that load from file - Nathan Moody
+//Loaders.cpp: Functions that load from file 
 #include <iostream>
 #include <vector>
 #include "utility.h"
