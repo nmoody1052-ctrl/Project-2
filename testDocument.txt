@@ -116,13 +116,13 @@ Category report
 Category report capitalization
     ./campus testdata/tie, menu 16
     Lab 3 (75.0%), Library 1 (25.0%), Total 4
-
-
+    Lab 3 (75.0%), Library 1 (25.0%), Total 4
+    Pass
 Category report no facilities
     ./campus testdata/empty, menu 16
     None available, Total 0, no crash
-
-
+    No facilities available
+    Pass
 View graph
     ./campus, menu 5
     Buildings in file order, Observatory shows (no connections)
@@ -176,108 +176,110 @@ Shortest path unknown building
 Shortest path tie, own data
     ./campus testdata/tie, menu 8, Alpha, Gamma
     Alpha, Beta, Gamma
-    8
-    
+    Alpha, Beta, Gamma, connections: 2
+    Pass
 Bad connections
     ./campus testdata/badconnections
     2 accepted, 5 rejected (reversed duplicate, duplicate, self, unknown building, too few fields)
-    
-    
+    2 accepted, 5 rejected (reversed duplicate, duplicate, self, unknown building, too few fields)
+    Pass
 Bad departments
     ./campus testdata/baddepartments
     4 accepted, 2 rejected (unknown parent, case-only duplicate)
-    
-    
+    4 accepted, 2 rejected (unknown parent, case-only duplicate)
+    Pass
 Windows line endings, whitespace, lowercase ID, # in name
     ./campus testdata/windows
     All accepted, 0 rejected, F001 stored uppercase, name Room #5, F002 building shows Gym
-    
-    
+    All accepted, 0 rejected, F001 stored uppercase, name Room #5, F002 building shows Gym
+    Pass
 Empty files
     ./campus testdata/empty
     0 accepted, 0 rejected for every file, no crash
-    
-    
+    0 accepted, 0 rejected for every file, no crash
+    Pass
 Empty tree, add root
     ./campus testdata/empty, menu 9, Science
     Added as root, no parent prompt
-    
-    
+    Department 'Science' added as root.
+    Pass
 Root-only tree statistics
     after adding root above, menu 15
     1 department, 1 leaf, height 0
-    
-    
+    1 department, 1 leaf, height 0
+    Pass
 Empty tree statistics
     ./campus testdata/empty, menu 15
     Total 0, leaves 0, height N/A
-    
-    
+    Total 0, leaves 0, height N/A
+    Pass
 Search department root
     ./campus, menu 10, University
     Parent None, 2 children, depth 0
-    
-    
+    Parent None, 2 children, depth 0
+    Pass
 Search department non-root
     ./campus, menu 10, Computer Science
     Parent College of Engineering, 0 children, depth 2
-    
-    
+    Parent College of Engineering, 0 children, depth 2
+    Pass
 Search department missing
     ./campus, menu 10, Biology
     Not found message
-    
-    
+    Department 'Biology' was not found.
+    Pas
 Add department unknown parent
     ./campus, menu 9, Biology, parent Nowhere
     Error, tree unchanged
-    
-    
+    Error: Parent department 'Nowhere' does not exist.
+    Pass
 Add duplicate department
     ./campus, menu 9, physics
     Error, tree unchanged
-    
-    
+    Error: Department 'Physics' already exists
+    Pass
 Hierarchy
     ./campus, menu 11
     7 departments, 4 spaces indent per depth
-    
-    
+    7 departments, 4 spaces indent per depth
+    Pass
 Preorder
     ./campus, menu 12
     University, College of Engineering, Computer Science, Electrical Engineering, College of Science, Mathematics, Physics
-    
-    
+    University, College of Engineering, Computer Science, Electrical Engineering, College of Science, Mathematics, Physics
+    Pass
 Postorder
     ./campus, menu 13
     Computer Science, Electrical Engineering, College of Engineering, Mathematics, Physics, College of Science, University
-    
-    
+    Computer Science, Electrical Engineering, College of Engineering, Mathematics, Physics, College of Science, University
+    Pass
 Level-order
     ./campus, menu 14
     University, College of Engineering, College of Science, Computer Science, Electrical Engineering, Mathematics, Physics
-    
-    
+    University, College of Engineering, College of Science, Computer Science, Electrical Engineering, Mathematics, Physics
+    Pass
 Department statistics sample tree
     ./campus, menu 15
     7 departments, 4 leaves, height 2
-    
-    
+    7 departments, 4 leaves, height 2
+    Pass
 Connectivity report
     ./campus, menu 17
     7 buildings, 6 connections, highest degree 3 Student Union, isolated Observatory, 2 components
-    
-    
+    7 buildings, 6 connections, highest degree 3 Student Union, isolated Observatory, 2 components
+    Pass
 Connectivity tie
     ./campus testdata/tie, menu 17
     All four buildings tied at degree 2, isolated None, 1 component
-    
-    
+    4 buildings, 4 connections, hightest degree 2 from all 4, no isolated, 1 component
+    Pass
 Exit options
     ./campus, menu 18 (then run again, menu 0)
     Both exit cleanly
-    
-    
+    18 doesn't exit
+    FAIL
 Ctrl+D at menu
     ./campus, press Ctrl+D
     Exits cleanly, no infinite loop
+    Exits
+    Pass
