@@ -1,7 +1,6 @@
 Utilites functions, Hash Table implementation, Facility and Building Loaders, Facility Struct
 
-Main submission additions:
-
+M
 searching facilities by name or category, category report, working Mahamats code into main.cpp, all tests shown in testDocument.
 
 Integrated the graph and department modules with the main menu, corrected the exit option, and tested the program with sample and edge-case data.
