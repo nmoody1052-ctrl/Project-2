@@ -109,7 +109,7 @@ int main(int argc, char* argv[]) {
 			case 16: facilityCategoryReport(facilities); break;
 			case 17: graph.connectivityReport(); break;
             		case 18: case 0:
-				cout << "Goodbye.\n"; break;
+				cout << "Goodbye.\n"; return 0;
             		default: cout << "Invalid choice. Enter a number from 0 to 18.\n";
         	}
     	}
