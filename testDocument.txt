@@ -71,9 +71,213 @@ Invalid menu input
     ./campus, then abc, blank line, 42, -1
     Error each time, menu returns
     Space or blank input functions as 1
-    FAIL (NOW FIXED!)
+    Pass(was Fail)
 Repeat operations after errors
     ./campus, enter bad input, then menu 1
     Facilities list displays normally
     Facilities list displays normally
     Pass
+---------------------FINAL-SUBMISSION-TESTS-------------------------
+Name search (Room 101)
+    ./campus, menu 3, Room 101
+    F005 and F007 shown, Matches: 2
+    F005 and F007 shown, Matches: 2
+    Pass
+Name search ignoring case
+    ./campus, menu 3, room 101
+    Same two results as Room 101
+    F005 and F007 shown, Matches: 2
+    pass
+Name search no match
+    ./campus, menu 3, Room
+    No matches, count 0
+    No facilities with that Name, Matches: 0
+    Pass
+Category search
+    ./campus, menu 4, classroom
+    F005, F007, F009 shown, count 3
+    F005, F007, F009 shown, count 3
+    Pass
+Category search no match
+    ./campus, menu 4, Zoo
+    No matches, count 0
+    No matches, count 0
+    Pass
+Blank name
+    ./campus, menu 3, press Enter
+    Error, returns to menu
+    Error: Name cannot be blank.
+    pass
+Category report
+    ./campus, menu 16
+    Each category once, Classroom 3 (30.0%), Total 10
+    6 categories, 10 total, 100% total
+    Pass
+Category report capitalization
+    ./campus testdata/tie, menu 16
+    Lab 3 (75.0%), Library 1 (25.0%), Total 4
+
+
+Category report no facilities
+    ./campus testdata/empty, menu 16
+    None available, Total 0, no crash
+
+
+View graph
+    ./campus, menu 5
+    Buildings in file order, Observatory shows (no connections)
+    Buildings in file order, Observatory shows (no connections)
+    Pass
+Graph counts and degrees
+    ./campus, menu 6
+    7 buildings, 6 connections, degrees 2 3 2 1 2 2 0
+    7 buildings, 6 connections, degrees 2 3 2 1 2 2 0
+    Pass
+BFS from connected building
+    ./campus, menu 7, Library
+    Library 0, Student Union 1, Business Building 1, Science Building 2, Gym 2, Engineering Building 3, Reachable 6 of 7
+    Library 0, Student Union 1, Business Building 1, Science Building 2, Gym 2, Engineering Building 3, Reachable 6 of 7
+    Pass
+BFS from isolated building
+    ./campus, menu 7, Observatory
+    Only Observatory, Reachable 1 of 7
+    Only Observatory, Reachable 1 of 7
+    Pass
+BFS unknown start
+    ./campus, menu 7, Nowhere
+    Error, returns to menu
+    Error, building 'Nowhere' was not found.
+    Pass
+Shortest path
+    ./campus, menu 8, Library, Engineering Building
+    Library, Student Union, Science Building, Engineering Building, 3 connections
+    Library, Student Union, Science Building, Engineering Building, 3 connections
+    Pass
+Shortest path tie
+    ./campus, menu 8, Library, Gym
+    Library, Student Union, Gym, 2 connections
+    Library, Student Union, Gym, 2 connections
+    Pass
+Shortest path same building
+    ./campus, menu 8, Library, Library
+    Library, 0 connections
+    Library, 0 connections
+    Pass
+Shortest path no route
+    ./campus, menu 8, Library, Observatory
+    No path message
+    No path exists between Library and Observatory
+    Pass
+Shortest path unknown building
+    ./campus, menu 8, Nowhere, Library (then Library, Nowhere)
+    Unknown building identified each time
+    Destination 'Nowhere' was not found.
+    Pass
+Shortest path tie, own data
+    ./campus testdata/tie, menu 8, Alpha, Gamma
+    Alpha, Beta, Gamma
+    8
+    
+Bad connections
+    ./campus testdata/badconnections
+    2 accepted, 5 rejected (reversed duplicate, duplicate, self, unknown building, too few fields)
+    
+    
+Bad departments
+    ./campus testdata/baddepartments
+    4 accepted, 2 rejected (unknown parent, case-only duplicate)
+    
+    
+Windows line endings, whitespace, lowercase ID, # in name
+    ./campus testdata/windows
+    All accepted, 0 rejected, F001 stored uppercase, name Room #5, F002 building shows Gym
+    
+    
+Empty files
+    ./campus testdata/empty
+    0 accepted, 0 rejected for every file, no crash
+    
+    
+Empty tree, add root
+    ./campus testdata/empty, menu 9, Science
+    Added as root, no parent prompt
+    
+    
+Root-only tree statistics
+    after adding root above, menu 15
+    1 department, 1 leaf, height 0
+    
+    
+Empty tree statistics
+    ./campus testdata/empty, menu 15
+    Total 0, leaves 0, height N/A
+    
+    
+Search department root
+    ./campus, menu 10, University
+    Parent None, 2 children, depth 0
+    
+    
+Search department non-root
+    ./campus, menu 10, Computer Science
+    Parent College of Engineering, 0 children, depth 2
+    
+    
+Search department missing
+    ./campus, menu 10, Biology
+    Not found message
+    
+    
+Add department unknown parent
+    ./campus, menu 9, Biology, parent Nowhere
+    Error, tree unchanged
+    
+    
+Add duplicate department
+    ./campus, menu 9, physics
+    Error, tree unchanged
+    
+    
+Hierarchy
+    ./campus, menu 11
+    7 departments, 4 spaces indent per depth
+    
+    
+Preorder
+    ./campus, menu 12
+    University, College of Engineering, Computer Science, Electrical Engineering, College of Science, Mathematics, Physics
+    
+    
+Postorder
+    ./campus, menu 13
+    Computer Science, Electrical Engineering, College of Engineering, Mathematics, Physics, College of Science, University
+    
+    
+Level-order
+    ./campus, menu 14
+    University, College of Engineering, College of Science, Computer Science, Electrical Engineering, Mathematics, Physics
+    
+    
+Department statistics sample tree
+    ./campus, menu 15
+    7 departments, 4 leaves, height 2
+    
+    
+Connectivity report
+    ./campus, menu 17
+    7 buildings, 6 connections, highest degree 3 Student Union, isolated Observatory, 2 components
+    
+    
+Connectivity tie
+    ./campus testdata/tie, menu 17
+    All four buildings tied at degree 2, isolated None, 1 component
+    
+    
+Exit options
+    ./campus, menu 18 (then run again, menu 0)
+    Both exit cleanly
+    
+    
+Ctrl+D at menu
+    ./campus, press Ctrl+D
+    Exits cleanly, no infinite loop
