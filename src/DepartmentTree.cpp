@@ -56,15 +56,27 @@ bool DepartmentTree::addDepartment(const string& name, const string& parentName,
 
 int DepartmentTree::loadFromFile(const string& filename) {
     ifstream in(filename.c_str());
-    if (!in) return -1;
+    	//Added Error Message if doesn't load - Nat M
+        if(!in){
+                cerr<<"Cannot open "<<filename<<",treating as empty.\n\n";
+                cout<<filename<<": 0 accepted, 0 rejected\n\n";
+		return 0;
+        }
+        //End
     string line;
-    int lineNo = 0, added = 0;
+	//Added records - Nat M
+    int lineNo = 0, added = 0, records = 0;
+	//End
     while (getline(in, line)) {
         lineNo++;
-        if (lineNo == 1) line = stripBom(line);
+        //Deleted strip bom cause thats not a function that exists
         line = trim(line);
-        if (isSkippable(line)) continue;
-        vector<string> f = splitPipe(line);
+        if (line.empty()||line[0]=='#') continue;
+	/*Added records increment so that we can determine the total number of records and calculate
+        how many were rejected for the summary*/
+        records++;
+        //End
+        vector<string> f = splitFields(line,'|');
         if (f.size() != 2 || f[0].empty() || f[1].empty()) {
             cout << "Warning (" << filename << " line " << lineNo << "): malformed line skipped.\n";
             continue;
@@ -87,6 +99,9 @@ int DepartmentTree::loadFromFile(const string& filename) {
         if (!ok) { cout << "Warning (" << filename << " line " << lineNo << "): " << err << " Skipped.\n"; continue; }
         added++;
     }
+	//Added summary print.
+        cout<<filename<<": "<<added<<"accepted, "<<records-added<<" rejected.\n\n";
+        //End
     return added;
 }
 

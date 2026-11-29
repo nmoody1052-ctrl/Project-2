@@ -21,7 +21,7 @@ public:
     bool isEmpty() const;
     int size() const;
 
-   .
+   
     bool addDepartment(const std::string& name, const std::string& parentName, std::string& errorMsg);
 
   
