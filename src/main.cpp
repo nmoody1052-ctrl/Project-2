@@ -3,7 +3,6 @@
 #include <iostream>
 #include <fstream>
 #include <vector>
-
 #include "loaders.h"
 #include "facility.h"
 #include"hashtable.h"
